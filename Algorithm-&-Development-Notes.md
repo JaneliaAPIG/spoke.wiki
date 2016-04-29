@@ -26,8 +26,20 @@ Processing is done in volts/bit through most of pipeline. Conversion to volts do
 
 Volts vs RMS Cases
 
+Case notation: (spikeAmpUnits,thresholdType)
 
+Case 1: ('volts','volts')
+* Suitable if noise is consistent across channels 
 
+Case 2: ('volts', 'rmsMultiple')
+* Threshold line differs per channel
+* Can compensate if noise varies significantly per channel
+
+Case 3: ('rmsMultiple', 'volts')
+* Threshold line differs per channel
+
+Case 4: ('rmsMultiple', 'rmsMultiple')
+* 
 
 
 
