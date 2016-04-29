@@ -18,13 +18,13 @@ Retrieve data from the SpikeGLX data stream, using the TCP/IP based MATLAB inter
 
 ## ASSORTED NOTES 
 
-Global Mean Subtraction
+_Global Mean Subtraction_
 Needed for 1) RMS determination, 2) Plotting (plot units), 3) Spike detection
 
-Units of Processing
+_Units of Processing_
 Processing is done in volts/bit through most of pipeline. Conversion to volts done only in spots where needed: threshold determination (if in volts units) & plotting (if in volts units).
 
-Volts vs RMS Cases
+_Volts vs RMS Cases_
 
 Case notation: (spikeAmpUnits,thresholdType)
 
