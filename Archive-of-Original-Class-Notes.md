@@ -1,6 +1,6 @@
 This is an archive of the original spoke.SpikeGrid class documentation, which contained mostly developer notes. These should be recapitulated in the Algorithm & Developer Notes page. 
 
-` %% NOTES
+  %% NOTES
     %  Timer function collects all available new data and detects spikes
     %  within the new batch of data, excluding the final post-pulse interval,
     %  and imposing a 'refractory' period after each spike also equal to the
@@ -61,4 +61,4 @@ This is an archive of the original spoke.SpikeGrid class documentation, which co
     %   information about the stimulus event classification, e.g. the
     %   eventTypeNames. See stimEventClassifyFcn_model for example usage and
     %   further details.
-    %`
+    %
