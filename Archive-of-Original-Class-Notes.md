@@ -1,6 +1,6 @@
 This is an archive of the original spoke.SpikeGrid class documentation, which contained mostly developer notes. These should be recapitulated in the Algorithm & Developer Notes page. 
 
- %
+ 
     %% NOTES
     %  Timer function collects all available new data and detects spikes
     %  within the new batch of data, excluding the final post-pulse interval,
