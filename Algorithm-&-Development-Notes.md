@@ -18,28 +18,28 @@ Retrieve data from the SpikeGLX data stream, using the TCP/IP based MATLAB inter
 
 ## ASSORTED NOTES 
 
-_Global Mean Subtraction_
+### Global Mean Subtraction
 Needed for 1) RMS determination, 2) Plotting (plot units), 3) Spike detection
 
-_Units of Processing_
+### Units of Processing
 Processing is done in volts/bit through most of pipeline. Conversion to volts done only in spots where needed: threshold determination (if in volts units) & plotting (if in volts units).
 
-_Volts vs RMS Cases_
+### Volts vs RMS Cases
+The properties {spikeAmpUnits,thresholdType} can each be 'volts' or 'rmsMultiple'. Each of the 4 cases has distinct uses and characteristics.
 
-Case notation: (spikeAmpUnits,thresholdType)
+Case 1: {'volts','volts'}
+* Use: Signal (peak heights) & noise levels (RMS) are consistent across channels 
 
-Case 1: ('volts','volts')
-* Suitable if noise is consistent across channels 
-
-Case 2: ('volts', 'rmsMultiple')
-* Threshold line differs per channel
-* Can compensate if noise varies significantly per channel
+Case 2: {'volts', 'rmsMultiple'}
+* Use: Noise varies significantly across channels
+* Characteristic: Threshold line differs per channel
 
 Case 3: ('rmsMultiple', 'volts')
-* Threshold line differs per channel
+* Use: Signal (peak heights) varies significantly across channels
+* Characteristic: Threshold line differs per channel
 
 Case 4: ('rmsMultiple', 'rmsMultiple')
-* 
+* Use: Noise & signal both vary significantly across channels
 
 
 
