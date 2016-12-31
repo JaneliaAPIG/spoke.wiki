@@ -14,20 +14,24 @@ Optional feature of global mean subtraction (to correct for channel DC offset va
 ## Stage 3: Filter Data
 Optional feature of bandpass filtering applied to current raw data chunk.
 
-After this stage, the processed raw data chunk (via Stage 2 & 3) is formed into the 'fullData' buffer for subsequent periods. This data may be combined with data from prior processing periods, as needed to complete processing of data snippets spanning periods (e.g. storage & display of a waveform snippet 
+Following this stage, the processed raw data chunk (via Stage 2 & 3) is formed into the 'fullData' buffer for subsequent periods. This data may be combined with data from prior processing periods, as needed to complete processing of data snippets spanning periods (e.g. storage & display of a waveform snippet 
 
 ## Stage 4: Detect Spikes & Stimulus
 Detection of signal threshold crossings spike(s) and/or stimuli in the fullData buffer, as needed for the current display mode.
 
 ## Stage 5: Data Reduction 
-Compute reducedData from the fullData buffer, based on the detected spikes & stimulus. The reducedData per mode depends on the display mode selected: 
+Compute reducedData from the fullData buffer, based on the detected spikes & stimulus. 
 
-* Spike-triggered Waveform mode: 
-* Stim-triggered Waveform mode:
-* Raster mode:
+The reducedData stored depends on the display mode selected: 
+
+* Spike-triggered Waveform mode: spike timestamps, waveform snippets
+* Stim-triggered Waveform mode: stim timestamps, waveform snippets
+* Raster mode: spike timestamps, stim timestamps, spike-stim associations
 
 ## Stage 6: Data Display
-
+Compute & implements updates to waveform or raster plot based on reducedData.
 
 ## Stage 7: Update Baseline Statistics
+Periodically compute RMS & mean of the current fullData buffer chunk, after removing detected spikes. Used for spike threshold detection; and RMSMultiple threshold detection & display units. 
 
+Following this stage, the current fullData buffer chunk is discarded, save for any final portion needed for the subsequent timer period. 
