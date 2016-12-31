@@ -1,26 +1,11 @@
 
-# Algorithm Overview
 
-Spoke is a consumer of the SpikeGLX data production software. It retrieves, processes, and displays data collected from a SpikeGLX data stream. Its role is to offer selective spike-triggered display modes not currently provided by SpikeGLX, as opposed to the standard continuous display for each channel provided by SpikeGLX. Some future work may also generalize this to other selective display modes, e.g. stimulus triggered. 
+# Processing Overview
+Spoke is a consumer of the SpikeGLX data production software for Whisper neural recordings systems. Spoke retrieves data from SpikeGLX via its remote command interface over TCP/IP. 
 
-A MATLAB Timer object is used to process the SpikeGLX data stream one batch at a time, at a regular interval. The callback function is _zcbkTimerFcn()_. The processing pipeline is depicted here:
-![image not found](https://raw.githubusercontent.com/wiki/JaneliaAPIG/spoke/images/Pipeline.png)
+Spoke uses a [MATLAB Timer object](https://www.mathworks.com/help/matlab/ref/timer-class.html?s_tid=srchtitle) to process the SpikeGLX data stream one batch at a time, at a regular interval. It processes the data, reducing it and then displaying the reduced data. Currently, three modes of data reduction and display are supported.
 
-A couple of notes. First, the order of these steps is important. Second, the general approach taken is to be as memoryless as possible. In other words, little to no memory should be carried over from one timer iteration (i.e. one data stream batch) to the next. However, in some cases, some data must be carried over across iterations, as discussed below.
+See [[Processing Pipeline]] for an overview and description of the processing pipeline. 
 
-Following is a brief description of each step.
-
-_Get Data_
-Retrieve data from the SpikeGLX data stream, using the TCP/IP based MATLAB interface released as part of Spoke. 
-
-
-
-
-## ASSORTED NOTES 
-
-### Global Mean Subtraction
-Needed for 1) RMS determination, 2) Plotting (plot units), 3) Spike detection
-
-### Units of Processing
-Processing is done in volts/bit through most of pipeline. Conversion to volts done only in spots where needed: threshold determination (if in volts units) & plotting (if in volts units).
+Spoke seeks to be as memoryless as possible. In other words, raw data is discarded as soon as it is no longer needed, i.e. not a part of the reduced data structure or needed for processing in a subsequent timer period. 
 
