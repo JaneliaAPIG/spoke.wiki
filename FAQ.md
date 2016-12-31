@@ -1,4 +1,4 @@
-### What are the use cases for "volts" versus "RMS Multiple" for threshold or display units?
+### What are the use cases for "volts" versus "RMS Multiple" values for the threshold or display units?
 
 The properties {waveformAmpUnits,thresholdType} can each be 'volts' or 'rmsMultiple'. 
 
