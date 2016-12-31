@@ -32,6 +32,6 @@ The reducedData stored depends on the display mode selected:
 Compute & implements updates to waveform or raster plot based on reducedData.
 
 ## Stage 7: Update Baseline Statistics
-Periodically compute RMS & mean of the current fullData buffer chunk, after removing detected spikes. Used for spike threshold detection; and RMSMultiple threshold detection & display units. 
+Periodically compute RMS & mean of the current fullData buffer chunk, after removing detected spikes in order to select out the baseline. These statistics are used for spike threshold detection; and RMSMultiple threshold detection & display units. 
 
 Following this stage, the current fullData buffer chunk is discarded, save for any final portion needed for the subsequent timer period. 
